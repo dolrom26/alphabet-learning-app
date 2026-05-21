@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Learning Adventure - Learn the Alphabet!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎨 ABC Learning Adventure 🎨</h1>
+            <p class="subtitle">Click the letters to learn and play!</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="alphabet">Alphabet</button>
+            <button class="tab-btn" data-tab="quiz">Quiz Game</button>
+            <button class="tab-btn" data-tab="trace">Trace Letters</button>
+        </nav>
+
+        <!-- Tab 1: Alphabet Cards -->
+        <section id="alphabet" class="tab-content active">
+            <div class="alphabet-grid" id="alphabetGrid"></div>
+        </section>
+
+        <!-- Tab 2: Quiz Game -->
+        <section id="quiz" class="tab-content">
+            <div class="quiz-container">
+                <div class="quiz-card">
+                    <h2>Guess the Letter! 🎯</h2>
+                    <div class="quiz-emoji" id="quizEmoji">🍎</div>
+                    <p class="quiz-question" id="quizQuestion">What letter does this start with?</p>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <button class="btn btn-primary" id="nextQuizBtn">Next Question →</button>
+                    <p class="quiz-score" id="quizScore">Score: 0/0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Trace Letters -->
+        <section id="trace" class="tab-content">
+            <div class="trace-container">
+                <h2>Trace the Letter! ✏️</h2>
+                <div class="letter-display" id="letterDisplay">A</div>
+                <canvas id="traceCanvas" width="400" height="300"></canvas>
+                <button class="btn btn-secondary" id="clearCanvasBtn">Clear</button>
+                <button class="btn btn-primary" id="nextLetterBtn">Next Letter →</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="correctSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRmYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
