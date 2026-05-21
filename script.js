@@ -1,27 +1,27 @@
-// Alphabet data with emojis and words
+// Alphabet data with MUCH cuter emojis!
 const alphabetData = [
     { letter: 'A', emoji: '🍎', word: 'Apple', sound: 'æ' },
-    { letter: 'B', emoji: '🎈', word: 'Balloon', sound: 'b' },
-    { letter: 'C', emoji: '🐱', word: 'Cat', sound: 'k' },
-    { letter: 'D', emoji: '🐕', word: 'Dog', sound: 'd' },
-    { letter: 'E', emoji: '🦘', word: 'Elephant', sound: 'e' },
-    { letter: 'F', emoji: '🐠', word: 'Fish', sound: 'f' },
+    { letter: 'B', emoji: '🐰', word: 'Bunny', sound: 'b' },
+    { letter: 'C', emoji: '🐱', word: 'Cute Cat', sound: 'k' },
+    { letter: 'D', emoji: '🦆', word: 'Duckling', sound: 'd' },
+    { letter: 'E', emoji: '🥚', word: 'Egg', sound: 'e' },
+    { letter: 'F', emoji: '🦊', word: 'Fox', sound: 'f' },
     { letter: 'G', emoji: '🦒', word: 'Giraffe', sound: 'g' },
-    { letter: 'H', emoji: '🐰', word: 'Hare', sound: 'h' },
+    { letter: 'H', emoji: '🐹', word: 'Hamster', sound: 'h' },
     { letter: 'I', emoji: '🍦', word: 'Ice Cream', sound: 'i' },
-    { letter: 'J', emoji: '🤹', word: 'Juggler', sound: 'j' },
-    { letter: 'K', emoji: '🔑', word: 'Key', sound: 'k' },
+    { letter: 'J', emoji: '🪼', word: 'Jellyfish', sound: 'j' },
+    { letter: 'K', emoji: '🦘', word: 'Kangaroo', sound: 'k' },
     { letter: 'L', emoji: '🦁', word: 'Lion', sound: 'l' },
     { letter: 'M', emoji: '🐵', word: 'Monkey', sound: 'm' },
-    { letter: 'N', emoji: '🪺', word: 'Nest', sound: 'n' },
-    { letter: 'O', emoji: '🍊', word: 'Orange', sound: 'ɒ' },
+    { letter: 'N', emoji: '🦆', word: 'Nesting', sound: 'n' },
+    { letter: 'O', emoji: '🧡', word: 'Orange', sound: 'ɒ' },
     { letter: 'P', emoji: '🐧', word: 'Penguin', sound: 'p' },
     { letter: 'Q', emoji: '👑', word: 'Queen', sound: 'kw' },
     { letter: 'R', emoji: '🚀', word: 'Rocket', sound: 'r' },
-    { letter: 'S', emoji: '🌟', word: 'Star', sound: 's' },
+    { letter: 'S', emoji: '⭐', word: 'Shiny Star', sound: 's' },
     { letter: 'T', emoji: '🐯', word: 'Tiger', sound: 't' },
     { letter: 'U', emoji: '☂️', word: 'Umbrella', sound: 'ʌ' },
-    { letter: 'V', emoji: '🎻', word: 'Violin', sound: 'v' },
+    { letter: 'V', emoji: '🦋', word: 'Butterfly', sound: 'v' },
     { letter: 'W', emoji: '🐋', word: 'Whale', sound: 'w' },
     { letter: 'X', emoji: '❌', word: 'X-ray', sound: 'z' },
     { letter: 'Y', emoji: '🧶', word: 'Yarn', sound: 'j' },
@@ -159,7 +159,7 @@ function setupQuiz() {
         quizEmoji.textContent = item.emoji;
         quizEmoji.style.animation = 'none';
         setTimeout(() => {
-            quizEmoji.style.animation = 'bounce 1s ease-in-out infinite';
+            quizEmoji.style.animation = 'emojiPop 1s ease-in-out infinite';
         }, 10);
 
         // Generate options
@@ -241,10 +241,10 @@ function setupTracing() {
     canvas.addEventListener('mousemove', (e) => {
         if (!isDrawing) return;
         const rect = canvas.getBoundingClientRect();
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 6;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#667eea';
+        ctx.strokeStyle = '#00D9FF';
         ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
         ctx.stroke();
     });
@@ -271,10 +271,10 @@ function setupTracing() {
         e.preventDefault();
         const rect = canvas.getBoundingClientRect();
         const touch = e.touches[0];
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 6;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#667eea';
+        ctx.strokeStyle = '#00D9FF';
         ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
         ctx.stroke();
     });
