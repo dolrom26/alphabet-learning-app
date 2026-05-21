@@ -57,6 +57,7 @@ function createAlphabetCards() {
         `;
         card.addEventListener('click', () => playCardAnimation(card));
         card.addEventListener('click', () => speakLetter(item));
+        card.addEventListener('click', () => playLetterSound(item.letter));
         grid.appendChild(card);
     });
 }
@@ -76,6 +77,56 @@ function speakLetter(item) {
         utterance.pitch = 1.2;
         window.speechSynthesis.speak(utterance);
     }
+}
+
+// Play letter sound using Web Audio API
+function playLetterSound(letter) {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    
+    // Define frequency for each letter (musical notes)
+    const frequencies = {
+        'A': 440,   // A4
+        'B': 494,   // B4
+        'C': 262,   // C4
+        'D': 294,   // D4
+        'E': 330,   // E4
+        'F': 349,   // F4
+        'G': 392,   // G4
+        'H': 440,   // A4
+        'I': 494,   // B4
+        'J': 523,   // C5
+        'K': 587,   // D5
+        'L': 659,   // E5
+        'M': 740,   // F#5
+        'N': 830,   // G#5
+        'O': 440,   // A4
+        'P': 494,   // B4
+        'Q': 523,   // C5
+        'R': 587,   // D5
+        'S': 659,   // E5
+        'T': 740,   // F#5
+        'U': 830,   // G#5
+        'V': 440,   // A4
+        'W': 494,   // B4
+        'X': 523,   // C5
+        'Y': 587,   // D5
+        'Z': 659    // E5
+    };
+
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+
+    oscillator.frequency.value = frequencies[letter] || 440;
+    oscillator.type = 'sine';
+
+    gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+
+    oscillator.start(audioContext.currentTime);
+    oscillator.stop(audioContext.currentTime + 0.4);
 }
 
 // Tab Navigation
